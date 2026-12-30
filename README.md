@@ -199,7 +199,7 @@ The Summary sheet includes five financial KPI cards and four charts.
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/cost-profit-analyzer.git
+git clone https://github.com/Ash05-A/cost-profit-Analyzer.git
 cd cost-profit-analyzer
 ```
 
