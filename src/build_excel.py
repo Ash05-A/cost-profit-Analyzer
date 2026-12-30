@@ -1,4 +1,5 @@
-import os
+from pathlib import Path
+
 import pandas as pd
 
 from openpyxl import Workbook
@@ -13,10 +14,22 @@ from openpyxl.utils import get_column_letter
 # LOAD DATA
 # ============================================================
 
-raw = pd.read_csv("data/raw/transactions.csv")
-clean = pd.read_csv("data/processed/clean.csv")
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+raw_file = PROJECT_ROOT / "data" / "raw" / "transactions.csv"
+clean_file = PROJECT_ROOT / "data" / "processed" / "clean.csv"
+output_dir = PROJECT_ROOT / "excel"
 
-os.makedirs("excel", exist_ok=True)
+if not raw_file.exists() or not clean_file.exists():
+    raise FileNotFoundError(
+        "Required data files are missing. Run "
+        "'python src/generate_data.py' and then "
+        "'python src/data_cleaning.py' from the project root first."
+    )
+
+raw = pd.read_csv(raw_file)
+clean = pd.read_csv(clean_file)
+
+output_dir.mkdir(parents=True, exist_ok=True)
 
 wb = Workbook()
 summary = wb.active
@@ -537,7 +550,7 @@ except AttributeError:
 # SAVE WORKBOOK
 # ============================================================
 
-output_path = "excel/financial_analysis.xlsx"
+output_path = output_dir / "financial_analysis.xlsx"
 
 wb.save(output_path)
 
