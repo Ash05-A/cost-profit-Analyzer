@@ -196,6 +196,8 @@ The Summary sheet includes five financial KPI cards and four charts.
 
 ## Installation and Usage
 
+The setup below was verified from a fresh GitHub clone using Python 3.12.3 on Windows.
+
 ### 1. Clone the repository
 
 ```bash
@@ -215,7 +217,7 @@ python -m venv .venv
 ### 3. Install dependencies
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ### 4. Generate the dataset
@@ -244,17 +246,19 @@ streamlit run dashboard/app.py
 
 ### 8. Run tests
 
-```bash
+```powershell
 python -m pytest -q
 ```
 
 ## Testing
 
-The project currently passes all five automated tests.
+Run the test suite from the repository root:
 
-```text
-5 passed
+```powershell
+python -m pytest -q
 ```
+
+**Verified result:** all five automated tests pass (`5 passed`). Use `python -m pytest` rather than the standalone `pytest` launcher to ensure the active Python environment is used.
 
 ## Future Improvements
 
