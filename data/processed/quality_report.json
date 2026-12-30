@@ -1,0 +1,10 @@
+{
+ "raw_rows": 580,
+ "missing_values": 1,
+ "invalid_dates": 1,
+ "missing_or_non_numeric": 1,
+ "negative_values": 1,
+ "duplicates": 1,
+ "outliers_flagged_not_removed": 0,
+ "clean_rows": 576
+}
